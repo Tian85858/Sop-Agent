@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人SOP管理工作台</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=task-deck-9" />
+  <link rel="stylesheet" href="style.css?v=learning-ui-rtfix-52" />
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,7 @@
   <main class="page">
     <section id="authView" class="paper-card auth-card">
       <h2>登录 / 注册</h2>
-      <p class="muted">登录状态会在本设备保留 3 天。公共设备请记得退出。</p>
+      <p class="muted">登录状态保留 3 天。</p>
       <label>邮箱</label>
       <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email" />
       <label>密码</label>
@@ -82,7 +82,7 @@
           <button id="moduleBackBtn" class="secondary small-btn">返回 Personal SOP</button>
           <p id="modulePageEyebrow" class="eyebrow">模块页面</p>
           <h2 id="modulePageTitle">模块</h2>
-          <p id="modulePageHint" class="muted">这里是该模块的独立页面。你后面给具体要求后，我会继续补充专属交互和样式。</p>
+          <p id="modulePageHint" class="muted hidden"></p>
           <div id="modulePageBody" class="module-page-body"></div>
         </section>
       </section>
@@ -90,44 +90,45 @@
       <section id="visionPage" class="page-view hidden">
         <section id="visionSection" class="paper-card menu-section">
           <h2>愿景与多巴胺SOP</h2>
-          <p class="muted">用于承接长期目标、奖励机制、阶段性愿景和让生活继续往前推的动力设计。</p>
         </section>
       </section>
 
       <section id="energyPage" class="page-view hidden">
         <section id="energySection" class="paper-card menu-section">
           <h2>能量结界与身体修复（防熔断）</h2>
-          <p class="muted">用于承接睡眠、运动、恢复、风险预警和“不要把自己推爆”的防熔断机制。</p>
         </section>
       </section>
 
       <section id="cachePage" class="page-view hidden">
-        <section id="cacheSection" class="paper-card cache-card menu-section">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">缓存记录</p>
-              <h2>待结构化与待归类内容</h2>
+        <section id="cacheSection" class="paper-card cache-card module-detail-card menu-section">
+          <p class="eyebrow">Personal SOP / Cache</p>
+          <h2>缓存记录</h2>
+          <div class="cache-summary">
+            <div class="summary-count">
+              <span class="soft-chip"><b id="pendingCount">0</b> 条待确认</span>
+              <span class="soft-chip"><b id="historyCount">0</b> 条历史去向</span>
             </div>
-            <span id="cacheCount" class="soft-pill">0 条待处理</span>
           </div>
-          <p class="muted">这里保存所有暂时没有 Agent 介入处理的原始录入。之后可自动/手动批量归类到 9 个模块，并保留去处记录供你微调确认。</p>
-          <div class="cache-toolbar">
-            <button id="clearProcessedBtn" class="secondary">清空已归档记录</button>
-            <span>未处理内容不会被清空。</span>
-          </div>
-          <div id="pendingQueue" class="cache-list"></div>
-        </section>
-
-        <section class="paper-card">
-          <h2>最近记录</h2>
-          <div id="inboxList" class="list"></div>
+          <section class="inbox-panel">
+            <div class="inbox-head"><span>来源</span><span>原始输入</span><span>预计去向</span><span></span></div>
+            <div id="cacheList" class="cache-list"></div>
+            <div id="cacheEmpty" class="empty-note">当前筛选下没有待确认缓存。</div>
+          </section>
+          <details class="history-drawer">
+            <summary>已处理去向 <span>可清除</span></summary>
+            <div class="history-body">
+              <div id="historyList"></div>
+              <div id="historyEmpty" class="empty-note">去向记录已清空。</div>
+              <div class="clear-row"><button type="button" id="clearProcessedBtn">清除已处理记录</button></div>
+            </div>
+          </details>
+          <p id="cacheToast" class="toast"></p>
         </section>
       </section>
 
       <section id="memoryPage" class="page-view hidden">
         <section id="memorySection" class="paper-card menu-section">
           <h2>记忆 Memory</h2>
-          <p class="muted">用于沉淀个人偏好、长期规则、关键事实和跨对话快速理解你的总记忆。</p>
         </section>
       </section>
     </section>
@@ -140,7 +141,56 @@
     <a href="#cache" data-page="cachePage">缓存</a>
     <a href="#memory" data-page="memoryPage">记忆</a>
   </nav>
-  <script type="module" src="app.js?v=task-deck-9"></script>
+  <script type="module" src="app.js?v=learning-ui-rtfix-52"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
