@@ -213,9 +213,9 @@ async function ensureModuleStates() {
 
 function guessModule(text) {
   if (hasExplicitSopIntent(text)) return 'life_sop';
-  if (/货架.*(删|删除|删掉|清空|移除)|(删|删除|删掉|清空|移除).*货架|买|用完|过期|库存|放在|证件|药|面膜|补剂|数量/.test(text)) return 'inventory';
+  if (isInventoryDominantText(text)) return 'inventory';
   if (isTaskDominantText(text)) return 'tasks';
-  if (/睡眠|运动|体重|用药|体检|脱发|饮食|维生素|补剂|熔断|身体修复|健康修复|不舒服|头疼|胃疼|姨妈|血糖|血压/.test(text)) return 'health';
+  if (/睡眠|运动|体重|用药|体检|脱发|饮食|熔断|身体修复|健康修复|不舒服|头疼|胃疼|姨妈|血糖|血压/.test(text)) return 'health';
   if (/账单|订阅|预算|资产|保险|投资|支出|定投/.test(text)) return 'finance';
   if (/雅思|课程|书|笔记|复习|阅读|知识/.test(text)) return 'learning';
   if (/家人|朋友|纪念日|礼物|沟通|宠物|圆圆|团团|甜甜/.test(text)) return 'relationships';
@@ -223,6 +223,18 @@ function guessModule(text) {
   return 'reviews';
 }
 
+function isInventoryDominantText(text = '') {
+  const raw = String(text || '');
+  const unitPattern = /[一二两三四五六七八九十\d]+(?:\.\d+)?\s*(小包|大盒|小罐|盒|片|包|瓶|支|袋|罐|个|件|张|套|组|板|粒|颗|枚|管|克|毫升|千克|抽|只|条|款|ml|ML|g|kg)/i;
+  const itemHint = /面膜|护手霜|补剂|维生素|益生菌|药|食品|证件|耗材|手纸|卫生纸|抽纸|纸巾|纸|洗发水|沐浴露|牙膏|猫粮|狗粮|洗面奶|护发素|漱口水|精华|喷雾|凝胶|乳霜|棉签|洗脸巾/;
+  const inventoryAction = /货架|库存|未开封|放(?:在|到)?\s*[^，。；;\n]*?货架|买|买了|入手|收到|新增|增加|补充|用完|过期|数量/;
+  const listLike = /[；;\n]/.test(raw) && unitPattern.test(raw);
+  if (/货架.*(删|删除|删掉|清空|移除)|(删|删除|删掉|清空|移除).*货架/.test(raw)) return true;
+  if (/放(?:在|到)?\s*[^，。；;\n]*?货架/.test(raw)) return true;
+  if (listLike && itemHint.test(raw)) return true;
+  if (inventoryAction.test(raw) && (unitPattern.test(raw) || itemHint.test(raw))) return true;
+  return unitPattern.test(raw) && itemHint.test(raw) && !/(睡眠|运动|体检|血糖|血压|不舒服|头疼|胃疼|姨妈)/.test(raw);
+}
 function isTaskDominantText(text = '') {
   const raw = String(text || '');
   if (/\bTASK\b|RT\d+TASK|任务|待办|计划|目标|下一步|项目|核心事|deadline|截止/i.test(raw)) return true;
@@ -626,7 +638,7 @@ function renderPendingQueue(rows) {
 
 function isQaTestArtifact(row) {
   const text = `${row?.raw_text || ''} ${row?.name || ''} ${row?.title || ''} ${row?.shelf_name || ''} ${row?.notes || ''}`;
-  return /QA\d{4,}|QA1125RT\d+|QA1125-RT/i.test(text);
+  return /QA1125RT\d+|QA1125-RT|QA1126LEARN|QA1130P0/i.test(text);
 }
 
 function bindCacheHistoryConfirmButtons() {
@@ -4997,6 +5009,8 @@ supabase.auth.onAuthStateChange((event, session) => {
     setMsg('authMsg', `登录状态同步失败：${error.message || error}`);
   });
 });
+
+
 
 
 
